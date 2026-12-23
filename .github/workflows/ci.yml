@@ -23,4 +23,4 @@ jobs:
           python-version: "3.11"
 
       - name: Run unit tests
-        run: python -m unittest discover -s ros2_ws/src/robot_control/tests -v
+        run: python -m unittest discover -s ros2_ws/src/robot_control/test -v
