@@ -30,6 +30,33 @@ class TestPIDController(unittest.TestCase):
         with self.assertRaises(ValueError):
             pid.compute(setpoint=1.0, measurement=0.0, dt=0.0)
 
+    def test_anti_windup_clamps_output_and_integral(self):
+        pid = PIDController(
+            kp=2.0,
+            ki=1.0,
+            output_limits=(-5.0, 5.0),
+            integral_limits=(-2.0, 2.0),
+        )
+        out1 = pid.compute(setpoint=10.0, measurement=0.0, dt=1.0)
+        self.assertAlmostEqual(out1, 5.0)
+        self.assertAlmostEqual(pid._integral, 0.0)
+
+        pid2 = PIDController(kp=0.0, ki=1.0, integral_limits=(-2.0, 2.0))
+        out2 = pid2.compute(setpoint=10.0, measurement=0.0, dt=1.0)
+        self.assertAlmostEqual(out2, 2.0)
+        self.assertAlmostEqual(pid2._integral, 2.0)
+
+    def test_anti_windup_negative_saturation(self):
+        pid = PIDController(
+            kp=2.0,
+            ki=1.0,
+            output_limits=(-5.0, 5.0),
+            integral_limits=(-2.0, 2.0),
+        )
+        out = pid.compute(setpoint=0.0, measurement=10.0, dt=1.0)
+        self.assertAlmostEqual(out, -5.0)
+        self.assertAlmostEqual(pid._integral, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
