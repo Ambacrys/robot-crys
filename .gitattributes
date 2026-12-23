@@ -1,0 +1,26 @@
+# Standarisasi line ending teks menjadi LF
+* text=auto eol=lf
+
+# Penanda bahasa untuk diff Git yang lebih rapi
+*.py text diff=python
+*.c text diff=cpp
+*.cpp text diff=cpp
+*.h text diff=cpp
+*.md text
+*.yml text
+*.yaml text
+*.urdf text
+*.xacro text
+
+# File biner (gambar, dokumen, mesh 3D)
+*.png binary
+*.jpg binary
+*.pdf binary
+*.stl binary
+*.dae binary
+*.obj binary
+*.step binary
+
+# Aktifkan baris di bawah jika Git LFS sudah dipasang & diaktifkan
+# *.stl filter=lfs diff=lfs merge=lfs -text
+# *.dae filter=lfs diff=lfs merge=lfs -text

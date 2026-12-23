@@ -1,1 +1,35 @@
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# ROS 2
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Firmware / PlatformIO / CMake
+.pio/
+build/
+bin/
+*.o
+*.elf
+
+# KiCad backup / cache
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.lck
+
+# Environment & Editor
+.env
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
