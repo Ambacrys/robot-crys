@@ -1,45 +1,19 @@
-from typing import Optional
-
-
 class PIDController:
-    """Kontroler PID sederhana dengan fitur integral anti-windup (clamping)."""
+    """Kontroler PID sederhana untuk proyek robot-crys."""
 
-    def __init__(
-        self,
-        kp: float,
-        ki: float,
-        kd: float,
-        integral_limit: Optional[float] = None,
-    ) -> None:
-        if integral_limit is not None and integral_limit < 0:
-            raise ValueError("Nilai integral_limit tidak boleh negatif")
-
+    def __init__(self, kp: float, ki: float = 0.0, kd: float = 0.0) -> None:
         self.kp = kp
         self.ki = ki
         self.kd = kd
-        self.integral_limit = integral_limit
-        self.integral = 0.0
-        self.prev_error = 0.0
+        self._integral = 0.0
 
-    def reset(self) -> None:
-        """Mereset state integral dan error sebelumnya."""
-        self.integral = 0.0
-        self.prev_error = 0.0
-
-    def compute(self, setpoint: float, measured: float, dt: float) -> float:
+    def compute(self, setpoint: float, measurement: float, dt: float) -> float:
         if dt <= 0:
-            raise ValueError("Nilai dt harus lebih besar dari 0")
+            raise ValueError("dt harus lebih besar dari 0")
 
-        error = setpoint - measured
-        self.integral += error * dt
+        error = setpoint - measurement
+        self._integral += error * dt
 
-        # Anti-windup: batasi (clamp) akumulasi integral
-        if self.integral_limit is not None:
-            self.integral = max(
-                -self.integral_limit, min(self.integral_limit, self.integral)
-            )
-
-        derivative = (error - self.prev_error) / dt
-        self.prev_error = error
-
-        return (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
+        p_term = self.kp * error
+        i_term = self.ki * self._integral
+        return p_term + i_term
