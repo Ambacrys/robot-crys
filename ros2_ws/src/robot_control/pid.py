@@ -6,6 +6,11 @@ class PIDController:
         self.ki = ki
         self.kd = kd
         self._integral = 0.0
+        self._prev_error = 0.0
+
+    def reset(self) -> None:
+        self._integral = 0.0
+        self._prev_error = 0.0
 
     def compute(self, setpoint: float, measurement: float, dt: float) -> float:
         if dt <= 0:
@@ -13,7 +18,10 @@ class PIDController:
 
         error = setpoint - measurement
         self._integral += error * dt
+        derivative = (error - self._prev_error) / dt
+        self._prev_error = error
 
         p_term = self.kp * error
         i_term = self.ki * self._integral
-        return p_term + i_term
+        d_term = self.kd * derivative
+        return p_term + i_term + d_term
